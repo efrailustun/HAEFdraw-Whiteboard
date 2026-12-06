@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Test collection for verifying connection on startup
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+
+    match /_connection_test/{docId} {
+      allow read, write: if true;
+    }
+
+    // Specific room IDs and all subcollections for whiteboard collaboration
+    match /rooms/{roomId} {
+      allow read, write: if true;
+
+      match /{allChildren=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // Global document rule to ensure collaboration and presence are never blocked
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "TestConnection": {
+      "title": "TestConnection",
+      "description": "Connection test doc for validating Firestore availability",
+      "type": "object",
+      "properties": {
+        "status": { "type": "string" }
+      }
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Collaborative whiteboard canvas room session",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "lastModified": { "type": "string" }
+      },
+      "required": ["title", "createdAt"]
+    },
+    "RoomElement": {
+      "title": "RoomElement",
+      "description": "A single canvas element in a whiteboard room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "strokeColor": { "type": "string" },
+        "backgroundColor": { "type": "string" },
+        "strokeWidth": { "type": "number" },
+        "roughness": { "type": "number" },
+        "seed": { "type": "number" },
+        "updatedAt": { "type": "string" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["id", "type", "x", "y"]
+    },
+    "RoomPresence": {
+      "title": "RoomPresence",
+      "description": "Real-time collaborator presence, cursor position, and selection state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "color": { "type": "string" },
+        "activeTool": { "type": "string" },
+        "lastSeen": { "type": "number" }
+      },
+      "required": ["userId", "name", "color", "lastSeen"]
+    }
+  },
+  "firestore": {
+    "/test/{docId}": {
+      "schema": "TestConnection",
+      "description": "Connection test path"
+    },
+    "/rooms/{roomId}": {
+      "schema": "Room",
+      "description": "Rooms for collaborative whiteboard sessions"
+    },
+    "/rooms/{roomId}/elements/{elementId}": {
+      "schema": "RoomElement",
+      "description": "Elements synchronized within the room"
+    },
+    "/rooms/{roomId}/presence/{userId}": {
+      "schema": "RoomPresence",
+      "description": "Real-time presence and live cursor data"
+    }
+  }
+}

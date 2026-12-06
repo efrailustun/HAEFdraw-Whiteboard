@@ -1,0 +1,6 @@
+{
+  "name": "Excalidraw Whiteboard",
+  "description": "A high-performance hand-drawn aesthetic virtual whiteboard with Rough.js, HTML5 Canvas, and Google Drive cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

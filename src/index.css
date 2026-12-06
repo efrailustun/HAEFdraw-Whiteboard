@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html.dark,
+html.dark body {
+  background-color: #121212;
+  color: #f8fafc;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Thin Neon Blue Light & Glow for resting state */
+.neon-blue-light {
+  border: 1.5px solid rgba(56, 189, 248, 0.85);
+  box-shadow:
+    0 0 12px rgba(6, 182, 212, 0.65),
+    0 0 24px rgba(56, 189, 248, 0.45);
+}
+
+/* RGB Rainbow Wave Background Animation for hover state */
+@keyframes rgbWaveFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.rgb-rainbow-wave {
+  background: linear-gradient(
+    90deg,
+    #ff0055,
+    #ff7700,
+    #ffdd00,
+    #00ff88,
+    #00d4ff,
+    #8b5cf6,
+    #ec4899,
+    #ff0055
+  );
+  background-size: 300% 100%;
+  animation: rgbWaveFlow 3s linear infinite;
+}
+
+.rgb-rainbow-border {
+  padding: 1.5px;
+  background: linear-gradient(
+    90deg,
+    #ff0055,
+    #ff7700,
+    #ffdd00,
+    #00ff88,
+    #00d4ff,
+    #8b5cf6,
+    #ec4899,
+    #ff0055
+  );
+  background-size: 300% 100%;
+  animation: rgbWaveFlow 3s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Rich Inline Text Editor (WYSIWYG) Styles */
+[contenteditable][data-placeholder]:empty:before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+  display: block;
+}
+
+.rich-code-badge {
+  background-color: rgba(99, 102, 241, 0.15);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
